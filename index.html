@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qualification Guide &amp; Team Training Portal</title>
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ink:#14202f;
+  --mute:#5a6678;
+  --line:#dce3ed;
+  --acc:#1f4e9c;
+  --acc-hover:#173d7c;
+  --accbg:#e6eefb;
+  --good:#c8efd2;
+  --goodt:#0c5a29;
+  --ok:#e2f2da;
+  --okt:#2c5a14;
+  --warn:#ffe0a3;
+  --warnt:#6a4200;
+  --chk:#fff0bd;
+  --chkt:#5a4a00;
+  --danger:#fee2e2;
+  --dangert:#991b1b;
+  --shadow:0 2px 8px rgba(20,32,47,0.04);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1520;
+    --card:#18212f;
+    --ink:#e8edf5;
+    --mute:#9aa7ba;
+    --line:#2a3547;
+    --acc:#8fb4ff;
+    --acc-hover:#adc9ff;
+    --accbg:#1d2a44;
+    --good:#14472a;
+    --goodt:#b9f0cb;
+    --ok:#223f1a;
+    --okt:#cbeab9;
+    --warn:#58410f;
+    --warnt:#ffdca0;
+    --chk:#4d4410;
+    --chkt:#fff0b5;
+    --danger:#4c1d1d;
+    --dangert:#fca5a5;
+    --shadow:0 2px 10px rgba(0,0,0,0.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1520;
+  --card:#18212f;
+  --ink:#e8edf5;
+  --mute:#9aa7ba;
+  --line:#2a3547;
+  --acc:#8fb4ff;
+  --acc-hover:#adc9ff;
+  --accbg:#1d2a44;
+  --good:#14472a;
+  --goodt:#b9f0cb;
+  --ok:#223f1a;
+  --okt:#cbeab9;
+  --warn:#58410f;
+  --warnt:#ffdca0;
+  --chk:#4d4410;
+  --chkt:#fff0b5;
+  --danger:#4c1d1d;
+  --dangert:#fca5a5;
+  --shadow:0 2px 10px rgba(0,0,0,0.25);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.w{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.65rem;margin:0 0 4px;letter-spacing:-0.01em}
+h2{font-size:1.18rem;margin:0 0 10px;letter-spacing:-0.01em}
+h3{font-size:1rem;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.96rem}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin:0 0 16px;
+  box-shadow:var(--shadow);
+}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{
+  font:inherit;
+  font-size:.86rem;
+  font-weight:600;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:9px;
+  padding:7px 13px;
+  cursor:pointer;
+  transition:all .15s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.btn.primary:hover{background:var(--acc-hover);color:var(--bg)}
+.btn.danger{background:var(--danger);color:var(--dangert);border-color:transparent}
+.btn.danger:hover{opacity:.9}
+.btn.sm{font-size:.8rem;padding:5px 10px}
+
+/* Navigation Tabs */
+.nav-tabs{
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.tab-btn{
+  font:inherit;
+  font-size:.94rem;
+  font-weight:700;
+  padding:9px 16px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--mute);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.tab-btn:hover{color:var(--ink);background:var(--card);border-color:var(--line)}
+.tab-btn.active{
+  background:var(--acc);
+  color:var(--bg);
+  border-color:var(--acc);
+}
+
+/* Badges & Pills */
+.step{
+  display:inline-block;
+  background:var(--acc);
+  color:var(--bg);
+  border-radius:99px;
+  font-size:.8rem;
+  font-weight:700;
+  padding:2px 10px;
+  margin-right:8px;
+  vertical-align:1px;
+}
+.badge-mod{
+  display:inline-block;
+  background:var(--warn);
+  color:var(--warnt);
+  font-size:.75rem;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:99px;
+  margin-left:8px;
+}
+
+/* Inputs & Forms */
+input[type="text"],input[type="search"],select,textarea{
+  width:100%;
+  font:inherit;
+  font-size:.94rem;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--ink);
+  transition:border-color .15s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+textarea{min-height:74px;resize:vertical}
+label.lbl{display:block;font-size:.84rem;font-weight:700;color:var(--mute);margin:0 0 5px}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+  font:inherit;
+  font-size:.9rem;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:99px;
+  padding:7px 14px;
+  cursor:pointer;
+  transition:transform .1s, border-color .15s;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--acc);outline:none;transform:translateY(-1px)}
+.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+.chip.good{background:var(--good);color:var(--goodt);border-color:transparent}
+.chip.ok{background:var(--ok);color:var(--okt);border-color:transparent}
+.chip.warn{background:var(--warn);color:var(--warnt);border-color:transparent}
+.chip.chk{background:var(--chk);color:var(--chkt);border-color:transparent}
+.chip.sel{outline:3px solid var(--acc);outline-offset:1px;font-weight:700}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--mute);margin-top:12px}
+.legend span:before{
+  content:"";
+  display:inline-block;
+  width:11px;
+  height:11px;
+  border-radius:3px;
+  margin-right:6px;
+  vertical-align:-1px;
+  background:var(--c);
+}
+.snap{background:var(--accbg);border-radius:12px;padding:13px 15px;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+
+.res{border-radius:14px;padding:16px}
+.res.good{background:var(--good);color:var(--goodt)}
+.res.ok{background:var(--ok);color:var(--okt)}
+.res.warn{background:var(--warn);color:var(--warnt)}
+.res.chk{background:var(--chk);color:var(--chkt)}
+.res .k{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;opacity:.85}
+.res .v{font-size:1.25rem;font-weight:800;margin:3px 0 6px}
+.tip{
+  margin-top:14px;
+  padding:13px 15px;
+  border-left:4px solid var(--acc);
+  background:var(--accbg);
+  border-radius:0 10px 10px 0;
+}
+
+/* Ladder */
+.lad{position:relative;margin-top:8px}
+.rung{
+  border:1px solid var(--line);
+  border-left:6px solid var(--acc);
+  border-radius:10px;
+  padding:11px 14px;
+  margin:0 0 10px;
+  background:var(--card);
+}
+.rung .st{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700}
+.rung .nm{font-weight:700;font-size:1rem;margin:2px 0}
+.rung .wd{color:var(--mute);font-size:.9rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{
+  font-size:.78rem;
+  background:var(--accbg);
+  color:var(--acc);
+  border-radius:99px;
+  padding:3px 10px;
+  font-weight:600;
+}
+
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:5px 0}
+.doc{margin:0 0 12px}
+.doc b{display:block;font-size:.85rem;color:var(--mute);margin-bottom:2px}
+.note{font-size:.85rem;color:var(--mute)}
+
+/* Counselor Checklist */
+.chk-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.chk-item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  cursor:pointer;
+  transition:background .15s;
+}
+.chk-item:hover{border-color:var(--acc)}
+.chk-item input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);cursor:pointer}
+.chk-item.done{background:var(--ok);color:var(--okt);border-color:transparent}
+.chk-item.done .chk-sub{color:var(--okt);opacity:.85}
+.chk-sub{display:block;font-size:.82rem;color:var(--mute)}
+.prog-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.prog-fill{height:100%;background:var(--acc);width:0%;transition:width .25s ease}
+
+/* Training SOP Styles */
+.sop-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.sop-step{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  background:var(--card);
+  position:relative;
+}
+.sop-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sop-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--acc);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.88rem;flex-shrink:0;
+}
+.sop-box{
+  background:var(--accbg);
+  border-radius:9px;
+  padding:10px 12px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+.quiz-card{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:14px;
+  background:var(--bg);
+}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.quiz-opt{
+  text-align:left;
+  font:inherit;
+  font-size:.92rem;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--card);
+  color:var(--ink);
+  cursor:pointer;
+}
+.quiz-opt:hover{border-color:var(--acc)}
+.quiz-opt.correct{background:var(--good);color:var(--goodt);border-color:transparent;font-weight:600}
+.quiz-opt.wrong{background:var(--danger);color:var(--dangert);border-color:transparent}
+.quiz-fb{margin-top:9px;font-size:.88rem;padding:9px 12px;border-radius:8px;background:var(--accbg)}
+
+/* Editor Styles */
+.ed-split{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+@media (max-width:780px){.ed-split{grid-template-columns:1fr}}
+.ed-list{
+  display:flex;flex-direction:column;gap:6px;
+  max-height:540px;overflow-y:auto;padding-right:4px;
+}
+.ed-item{
+  text-align:left;font:inherit;font-size:.9rem;
+  padding:8px 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+}
+.ed-item:hover{border-color:var(--acc)}
+.ed-item.active{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+@media (max-width:650px){.row-2,.row-3{grid-template-columns:1fr}}
+.rung-ed{
+  display:grid;grid-template-columns:1fr 190px auto;gap:8px;
+  align-items:center;margin-bottom:8px;
+}
+@media (max-width:600px){.rung-ed{grid-template-columns:1fr}}
+.ov-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:8px;margin-top:8px;
+}
+.ov-item{
+  border:1px solid var(--line);border-radius:8px;padding:7px 9px;
+  background:var(--bg);font-size:.85rem;
+}
+.toast{
+  position:fixed;bottom:20px;right:20px;
+  background:var(--ink);color:var(--bg);
+  padding:11px 16px;border-radius:10px;
+  font-size:.9rem;font-weight:600;
+  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+  z-index:999;opacity:0;pointer-events:none;
+  transition:opacity .2s ease;
+}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <!-- Header -->
+  <div class="top">
+    <div>
+      <h1>Qualification Guide &amp; Workflow Portal <span id="modBadge" class="badge-mod" hidden>Custom Data Active</span></h1>
+      <p class="sub">Counselor lookup tool, step-by-step SOP training guide, and live database editor.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn sm" id="mode" type="button">Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="lookup">1. Student Eligibility Lookup</button>
+    <button type="button" class="tab-btn" data-tab="training">2. Team Workflow &amp; Training Guide</button>
+    <button type="button" class="tab-btn" data-tab="editor">3. Manage &amp; Update Data</button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: STUDENT ELIGIBILITY LOOKUP                        -->
+  <!-- ========================================================= -->
+  <section id="view-lookup">
+    <div class="card">
+      <h2><span class="step">1</span>Where is the student from?</h2>
+      <input id="q" type="search" placeholder="Type a country, e.g. Nepal, Nigeria, Pakistan..." autocomplete="off" aria-label="Search countries">
+      <div class="chips" id="cl"></div>
+    </div>
+
+    <div id="out" hidden>
+      <div class="card">
+        <div class="top" style="align-items:center">
+          <h2 id="cn" style="margin:0"></h2>
+          <button type="button" class="btn sm" id="quickEditBtn">Edit this country</button>
+        </div>
+        <div class="snap" id="snap"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span>Where do they want to study?</h2>
+        <div class="chips" id="dl"></div>
+        <div class="legend">
+          <span style="--c:var(--good)">Usually accepted</span>
+          <span style="--c:var(--ok)">Accepted with conditions</span>
+          <span style="--c:var(--warn)">Extra step needed</span>
+          <span style="--c:var(--chk)">Case by case</span>
+        </div>
+        <p class="note">Chip colours show Bachelor’s-level entry for this nationality.</p>
+      </div>
+
+      <div class="card">
+        <h2 id="dn"></h2>
+        <div class="grid">
+          <div class="res" id="ug"></div>
+          <div class="res" id="pg"></div>
+        </div>
+        <div class="tip" id="tip"></div>
+      </div>
+
+      <!-- Interactive Counselor Case Checklist -->
+      <div class="card">
+        <div class="top" style="align-items:center">
+          <div>
+            <h2 style="margin:0">Live Case Verification Checklist</h2>
+            <p class="note" style="margin:2px 0 0">Tick off each step while reviewing this student’s file before issuing advice.</p>
+          </div>
+          <button type="button" class="btn sm" id="resetChkBtn">Clear Ticks</button>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="chkProg"></div></div>
+        <div class="note" id="chkStatus">0 of 5 checks completed</div>
+        <div class="chk-list" id="chkList"></div>
+      </div>
+
+      <div class="card">
+        <h2>The qualification ladder</h2>
+        <p class="note">Read from school up to degree. Pills show the nearest level in the UK (RQF), Australia (AQF), Europe (EQF) and the USA.</p>
+        <div class="lad" id="lad"></div>
+      </div>
+
+      <div class="card">
+        <h2>Documents to ask for</h2>
+        <div id="docs"></div>
+      </div>
+
+      <div class="card">
+        <h2>Who recognises universities here?</h2>
+        <ul id="bod"></ul>
+        <p class="note">Check any university on the official list from these bodies. WHED (whed.net) helps, but it is voluntary and incomplete, so do not rely on it alone.</p>
+      </div>
+
+      <div class="card">
+        <h2>Red flags to check</h2>
+        <ul id="red"></ul>
+      </div>
+    </div>
+
+    <p class="note">Indicative guide built from typical practice, not a binding decision. The credential evaluator and the receiving institution decide, and rules change: confirm on official sites. Burundi, Hungary and Belgium are lower-confidence.</p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: TEAM WORKFLOW & TRAINING GUIDE                    -->
+  <!-- ========================================================= -->
+  <section id="view-training" hidden>
+    <div class="card">
+      <h2>Standard Operating Procedure (SOP): Credential &amp; Eligibility Workflow</h2>
+      <p class="sub" style="margin-bottom:0">Follow these 6 sequential steps on every student inquiry to prevent conditional offer rejections, visa refusals, or false promises.</p>
+    </div>
+
+    <div class="sop-grid">
+      <div class="sop-step">
+        <div class="sop-head"><div class="sop-num">1</div><h3 style="margin:0">Identify Origin, System Cohort &amp; Calendar</h3></div>
+        <p style="margin:0">Select the student's nationality in Tab 1 and check the <strong>System Snapshot</strong>. Confirm which curriculum and cohort they studied under (e.g., Pakistan 2-year annual vs. 4-year semester; Zambia older 7-2-3 vs. 6-3-3; UAE local MOE vs. British/Indian/IB curriculum).</p>
+        <div class="sop-box"><strong>Calendar &amp; Name Rule:</strong> Convert non-Gregorian dates before recording DOB or graduation year: <b>Nepal Bikram Sambat (BS)</b> ≈ subtract 56–57 yrs; <b>Iran Solar Hijri</b> ≈ add 621–622 yrs; <b>Saudi/Egypt Hijri</b> ≈ convert via Umm al-Qura. Match transliterated Arabic/Persian/Kirundi spellings strictly to the passport.</div>
+      </div>
+
+      <div class="sop-step">
+        <div class="sop-head"><div class="sop-num">2</div><h3 style="margin:0">Map the Qualification Ladder</h3></div>
+        <p style="margin:0">Locate the student's highest completed credential on the <strong>Qualification Ladder</strong>. Never assume a credential title translates literally across borders:</p>
+        <ul>
+          <li><strong>Vocational vs. Academic:</strong> Nigerian <b>HND</b>, Pakistani <b>DAE</b>, and Kenyan <b>KNEC Diplomas</b> sit at Level 5 (Associate/Diploma level) — they are <em>not</em> equivalent to an Honours Bachelor's degree for direct Master's entry.</li>
+          <li><strong>2-Year &amp; 3-Year Degrees:</strong> Distinguish Pakistan/Bangladesh legacy 2-year Pass degrees (Level 5) from 3-year Bachelor's (Nepal, Sri Lanka, Uganda, Tanzania, Malaysia, Morocco) and 4-year Honours degrees.</li>
+        </ul>
+      </div>
+
+      <div class="sop-step">
+        <div class="sop-head"><div class="sop-num">3</div><h3 style="margin:0">Check Destination Entry &amp; Equivalence Rules</h3></div>
+        <p style="margin:0">Click the target study destination in Step 2 of the lookup tool and check both <strong>Bachelor's</strong> and <strong>Master's</strong> outcome boxes:</p>
+        <ul>
+          <li><strong>School-Leaving Gaps:</strong> Many 12-year certificates (especially West/East African WASSCE/KCSE or certain national diplomas) map to UK RQF Level 2/3 or below Dutch VWO / German Abitur standards, requiring an <b>International Foundation Year</b> or <b>Studienkolleg</b>.</li>
+          <li><strong>3-Year Bachelor's Sensitivity:</strong> While UK, Ireland, Australia, and most EU countries accept 3-year Bachelor's degrees for Master's entry, the <b>USA, Canada, Japan, and South Korea</b> frequently require 16 years of education (4-year degree or 3-year + 1-year PG Diploma/Master's).</li>
+          <li><strong>Mandatory Pre-Checks:</strong> Flag country-specific gateways early: <b>APS</b> (Germany for select nationalities), <b>UNEDasiss</b> (Spain), <b>CIMEA / Universitaly</b> (Italy), <b>Nuffic</b> (Netherlands), and <b>EMGS</b> (Malaysia).</li>
+        </ul>
+      </div>
+
+      <div class="sop-step">
+        <div class="sop-head"><div class="sop-num">4</div><h3 style="margin:0">Verify Institutional &amp; Programme Recognition</h3></div>
+        <p style="margin:0">Check the <strong>Who recognises universities here?</strong> card. Before recommending a university or assessing a student's prior degree, confirm both <em>institutional</em> and <em>programme-level</em> accreditation on the home regulator's portal (e.g., UGC, NUC, HEC, GTEC, MQA, e-MEC, YÖK).</p>
+        <div class="sop-box"><strong>Important Warning:</strong> Do <b>not</b> rely solely on UNESCO's WHED (whed.net) — it is voluntary and incomplete. Furthermore, in countries like <b>Malaysia (MQA)</b>, <b>Ghana (GTEC)</b>, and <b>Brazil (e-MEC)</b>, an institution can be accredited while a specific distance or newly launched programme is unaccredited.</div>
+      </div>
+
+      <div class="sop-step">
+        <div class="sop-head"><div class="sop-num">5</div><h3 style="margin:0">Audit Documents &amp; Run Red-Flag Checks</h3></div>
+        <p style="margin:0">Request every item listed in <strong>Documents to ask for</strong> and review the <strong>Red flags to check</strong> section:</p>
+        <ul>
+          <li><strong>Interim vs. Final:</strong> Provisional certificates, <em>Attestations de réussite</em>, <em>Mezuniyet Belgesi</em>, and result slips (WAEC/NECO/UNEB/KNEC/ZIMSEC) have strict validity windows. Always verify via official online portals or scratch-card PINs.</li>
+          <li><strong>Attestation Chains:</strong> Confirm the required stamp sequence (e.g., Pakistan: Board/University → IBCC/HEC → MOFA; UAE/GCC: Home MOFA → Destination Embassy/Apostille).</li>
+          <li><strong>Digital &amp; QR Verification:</strong> Verify QR codes on Turkish <em>e-Devlet</em> and Brazilian digital diplomas directly on official government validators rather than trusting static PDFs.</li>
+        </ul>
+      </div>
+
+      <div class="sop-step">
+        <div class="sop-head"><div class="sop-num">6</div><h3 style="margin:0">Log Outcome &amp; Escalate Edge Cases</h3></div>
+        <p style="margin:0">Complete the 5-point <strong>Live Case Verification Checklist</strong> in Tab 1. If a destination shows <b>Case by case</b> (amber/yellow) or the student holds a split-curriculum, post-2021 Afghanistan credential, or lower-confidence country profile (Burundi, Hungary, Belgium), escalate to Senior Admissions / Credential Evaluation before making any unconditional promise.</p>
+      </div>
+    </div>
+
+    <!-- Interactive Knowledge Check Quiz -->
+    <div class="card" style="margin-top:20px">
+      <div class="top" style="align-items:center">
+        <div>
+          <h2 style="margin:0">Counselor Knowledge Check (Practice Scenarios)</h2>
+          <p class="sub" style="margin:2px 0 0">Test your mastery of the workflow on 4 realistic student cases.</p>
+        </div>
+        <button type="button" class="btn sm" id="resetQuizBtn">Reset Quiz</button>
+      </div>
+      <div id="quizContainer" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: MANAGE & UPDATE DATA (NO-CODE ADMIN EDITOR)       -->
+  <!-- ========================================================= -->
+  <section id="view-editor" hidden>
+    <div class="card">
+      <div class="top" style="align-items:center">
+        <div>
+          <h2 style="margin:0">Database &amp; Rules Manager</h2>
+          <p class="sub" style="margin:2px 0 0">Update country profiles, destination rules, or add new entries. Changes save automatically in your browser.</p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn primary sm" id="exportHtmlBtn">Export Standalone HTML</button>
+          <button type="button" class="btn sm" id="exportJsonBtn">Export JSON</button>
+          <label class="btn sm" style="margin:0;cursor:pointer">
+            Import JSON <input type="file" id="importJsonInput" accept=".json" hidden>
+          </label>
+          <button type="button" class="btn danger sm" id="resetDataBtn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="nav-tabs" style="margin-top:14px;margin-bottom:0;border-bottom:none;padding-bottom:0">
+        <button type="button" class="btn sm primary" id="subEdCountries">Edit Source Countries (<span id="cntCount">23</span>)</button>
+        <button type="button" class="btn sm" id="subEdDests">Edit Study Destinations (<span id="dstCount">20</span>)</button>
+      </div>
+    </div>
+
+    <!-- Sub-view A: Source Countries Editor -->
+    <div id="ed-countries-panel" class="ed-split">
+      <div class="card" style="padding:12px">
+        <button type="button" class="btn primary" style="width:100%;justify-content:center;margin-bottom:10px" id="addCountryBtn">+ Add New Country</button>
+        <input type="search" id="edSearch" placeholder="Filter countries..." style="margin-bottom:10px;padding:7px 10px;font-size:.86rem">
+        <div class="ed-list" id="edCountryList"></div>
+      </div>
+
+      <div class="card" id="edCountryFormCard">
+        <div class="top" style="align-items:center;margin-bottom:12px">
+          <h2 id="edCountryTitle" style="margin:0">Edit Country</h2>
+          <button type="button" class="btn danger sm" id="deleteCountryBtn">Delete Country</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="lbl">Country Name</label>
+            <input type="text" id="f_name">
+          </div>
+          <div>
+            <label class="lbl">Default Undergraduate Entry Profile</label>
+            <select id="f_c">
+              <option value="A">A — A-Level Standard (Usually accepted in UK/AU/NZ)</option>
+              <option value="S">S — Standard 12-Yr Schooling (Accepted with conditions)</option>
+              <option value="W">W — West/East African / L2 Standard (Foundation often needed)</option>
+              <option value="M">M — Malaysian STPM / Foundation System</option>
+              <option value="X">X — Case-by-Case / Special Verification</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="lbl">Main School-Leaving Qualification</label>
+            <input type="text" id="f_ex" placeholder="e.g. NEB Grade 12 (+2)">
+          </div>
+          <div>
+            <label class="lbl">Bachelor's Degree Structure Summary</label>
+            <input type="text" id="f_ba" placeholder="e.g. 3- and 4-year Bachelor's">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <label class="chk-item" style="margin:0">
+            <input type="checkbox" id="f_h3">
+            <span>Has <strong>3-year Bachelor's</strong> degrees (triggers 3-yr check in US/CA/JP/KR)</span>
+          </label>
+          <label class="chk-item" style="margin:0">
+            <input type="checkbox" id="f_h2">
+            <span>Has <strong>2-year Bachelor's</strong> degrees (Pass/ADP — not accepted as full Bachelor's)</span>
+          </label>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        <h3>Qualification Ladder Rungs</h3>
+        <p class="note" style="margin-bottom:8px">Add qualifications from secondary school up to postgraduate level.</p>
+        <div id="f_rungs"></div>
+        <button type="button" class="btn sm" id="addRungBtn">+ Add Ladder Rung</button>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        <div class="row-2">
+          <div>
+            <label class="lbl">School-Leaving Documents to Request</label>
+            <textarea id="f_doc0"></textarea>
+          </div>
+          <div>
+            <label class="lbl">Degree Documents to Request</label>
+            <textarea id="f_doc1"></textarea>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="lbl">Recognising Bodies (one per line)</label>
+            <textarea id="f_bod" placeholder="University Grants Commission&#10;Ministry of Education"></textarea>
+          </div>
+          <div>
+            <label class="lbl">Red Flags to Check (one per line)</label>
+            <textarea id="f_red" placeholder="Check date calendar conversion...&#10;Verify online portal..."></textarea>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        <h3>Destination-Specific Undergraduate Overrides (Optional)</h3>
+        <p class="note" style="margin-bottom:8px">Override the default colour code for specific study destinations if this country has a special rule.</p>
+        <div class="ov-grid" id="f_overrides"></div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <button type="button" class="btn primary" id="saveCountryBtn">Save Country Changes</button>
+          <span class="note" id="saveStatus"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-view B: Study Destinations Editor -->
+    <div id="ed-dests-panel" hidden>
+      <div class="card">
+        <div class="top" style="align-items:center;margin-bottom:12px">
+          <h2 style="margin:0">Study Destinations &amp; Evaluator Rules</h2>
+          <button type="button" class="btn primary sm" id="addDestBtn">+ Add Destination</button>
+        </div>
+        <div id="edDestList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. DEFAULT DATA (23 Source Countries & 20 Study Destinations)
+   ========================================================================== */
+const DEFAULT_DATA = {
+  "C": [
+    {"n":"Nepal","c":"S","h3":1,"h2":0,"ex":"NEB Grade 12 (+2 / HSEB)","ba":"3- and 4-year Bachelor’s (MBBS 4.5 + 1 yr internship)","q":[["NEB Grades 11-12 (‘+2’)","SEC"],["TSLC - Technical School Leaving Certificate","TS"],["BA / BSc / BBS / BEd (3-year legacy programmes)","B3"],["BBS, BBA, BSc CSIT, BE, BSc Nursing, BEd, BPharm, MBBS","B4"],["MA / MSc / MBS / MBA / ME / MEd","M"]],"d":["Grade 11 and Grade 12 grade sheets, Higher Secondary Education Certificate, Character Certificate, Migration Certificate","Provisional certificate, transcript / marksheets, Character certificate, Migration certificate, final degree scroll"],"b":["University Grants Commission (UGC Nepal)","Ministry of Education, Science and Technology"],"r":["SLC and SEE are different instruments: SLC (pass / fail marks / division) vs SEE (letter grades and GPA); confirm cohort year.","Dates on Nepali documents may be in Bikram Sambat (BS) - convert to Gregorian (approx. BS year minus 56 / 57)."],"g":{}},
+    {"n":"Bangladesh","c":"S","h3":1,"h2":1,"ex":"HSC / Alim (Board of Intermediate and Secondary Education)","ba":"2- (legacy Pass), 3- (current Pass) and 4-year (Honours / professional) Bachelor’s","q":[["HSC - Higher Secondary Certificate","SEC"],["Diploma in Engineering (4 yrs after SSC)","DIP"],["BA / BSc / BCom / BSS (Pass), earlier 2-year","B3"],["BA / BSc / BBA / BSc Engg (4 yrs), LLB (Hons), MBBS","B4"],["MA / MSc / MBA / MSS / MCom / LLM / MEd / MSc Engg","M"]],"d":["Academic Transcript (GPA scale of 5), HSC certificate, Testimonial, Registration card, Admit card","Academic transcript, provisional certificate, final certificate, Testimonial, university verification"],"b":["University Grants Commission of Bangladesh (UGC)","Ministry of Education"],"r":["GPA scale is 5.0 on SSC / HSC; Bachelor’s CGPA is /4.0 (public universities) or /4.0 with varying letter grade thresholds.","Registration numbers on Education Board results can be verified on the Boards’ online result system."],"g":{}},
+    {"n":"Sri Lanka","c":"A","h3":1,"h2":0,"ex":"GCE A/L (Advanced Level, Grade 13)","ba":"3-year General and 4-year Special / Honours Bachelor’s","q":[["GCE A/L","SECA"],["NVQ Level 1-4 certificates","CERT"],["BA / BSc / BCom (General degree)","B3"],["BA / BSc (Special / Honours)","B4"],["PG Diploma / Master's","M"]],"d":["A/L results sheet / certificate; Z-score sheet (University Grants Commission) for state admission","Degree certificate, transcript, provisional certificate, GPA statement"],"b":["University Grants Commission (UGC Sri Lanka)","Ministry of Education / Ministry of Higher Education"],"r":["O/L and A/L results are ‘results sheets’ - check index numbers; certificates are issued later and not always requested.","GPA / class system: First Class, Second Upper, Second Lower, Pass. Do not convert directly to UK-style percentages without university tables."],"g":{}},
+    {"n":"Nigeria","c":"W","h3":1,"h2":0,"ex":"WASSCE / NECO SSCE (+ IJMB / JUPEB for Direct Entry)","ba":"4- and 5-year Bachelor’s (Direct Entry 3-4 yrs); HND is not a Bachelor’s","q":[["WASSCE (WAEC) / NECO SSCE / NABTEB SSCE","SECW"],["NCE - Nigeria Certificate in Education / HND","DIP"],["BSc / BA / BEd / BTech / LLB / BEng / BPharm / BNSc","B4"],["BSc / BA with Direct Entry (ND / NCE / IJMB / JUPEB)","B3"],["MSc / MA / MBA / MEd / LLM","M"]],"d":["Statement of Result (result slip), Certificate, Scratch-card / PIN results; WAEC online verification","Degree certificate, transcript (sealed envelope / official verification from institution), statement of result"],"b":["National Universities Commission (NUC)","National Board for Technical Education (NBTE)"],"r":["WASSCE / NECO result slips can be falsified or ‘cooked’; always confirm via the official WAEC / NECO verification portal.","Check that the same subjects and grades appear on all results; five credits including English and Maths are the standard baseline."],"g":{}},
+    {"n":"Ghana","c":"W","h3":0,"h2":0,"ex":"WASSCE (WAEC)","ba":"4-year Bachelor’s (HND top-up 2 yrs); 3-year diplomas","q":[["WASSCE","SECW"],["Diploma in Basic Education (DBE) / HND","DIP"],["BSc / BA / BEd / BEng / BTech / LLB","B4"],["MBChB / BDS","MED"],["PGDE / MPhil / MSc / MA / MBA / LLM","M"]],"d":["Statement of Result, Certificate, Candidate index number; Scratch-card results","Degree certificate, transcript, statement of result, National Service certificate"],"b":["Ghana Tertiary Education Commission (GTEC)","West African Examinations Council (WAEC)"],"r":["WASSCE results must be cross-checked on the WAEC portal; fake certificates may mimic scratch-card results.","Check programme-level accreditation: GTEC publishes accredited institutions and programmes separately."],"g":{}},
+    {"n":"Kenya","c":"W","h3":0,"h2":0,"ex":"KCSE (Kenya Certificate of Secondary Education)","ba":"4-year Bachelor’s (5-6 yrs for engineering / medicine); Diploma 2-3 yrs","q":[["KCSE - Kenya Certificate of Secondary Education","SECW"],["Artisan / Craft Certificate (KNEC)","CERT"],["BSc / BA / BEd / BCom / LLB / BEng","B4"],["MBChB / BDS / BVM / BPharm","MED"],["PGD / MSc / MA / MBA","M"]],"d":["KCSE Result Slip, KCSE Certificate (issued later), Index number","Degree certificate, transcript, clearance form, KCSE certificate"],"b":["Commission for University Education (CUE)","Kenya National Qualifications Authority (KNQA)"],"r":["KCSE result slip is a valid interim document; the certificate may arrive years later. Verify both against KNEC records.","Mean grade (A to E) and cluster points matter; check that subjects match the programme prerequisites."],"g":{}},
+    {"n":"Egypt","c":"S","h3":0,"h2":0,"ex":"Thanaweya Amma (General Secondary Certificate)","ba":"4-year Bachelor’s (5 yrs engineering / pharmacy / dentistry; MBBCh 6 + 1)","q":[["Thanaweya Amma","SEC"],["Technical Secondary Diploma (3-yr or 5-yr advanced)","TS"],["Bakaloryos / Licence (4-5 yrs)","B4"],["MBBCh - Bachelor of Medicine and Surgery","MED"],["Majistir (Master’s) - MSc / MA / MBA","M"]],"d":["Certificate, result card / transcript with track (science / maths / arts), seat number","Degree certificate, transcript (Arabic, with total marks and grade), graduation certificate"],"b":["Supreme Council of Universities (SCU)","Ministry of Higher Education and Scientific Research"],"r":["Dates may appear in Hijri or Gregorian; names are transliterated from Arabic (multiple spellings possible).","Thanaweya Amma has changed format (e.g. 3-year system and change of marks); check exam year and grade total."],"g":{}},
+    {"n":"Saudi Arabia","c":"S","h3":0,"h2":0,"ex":"General Secondary Education Certificate (Tawjihi)","ba":"4-year Bachelor’s (5 yrs engineering; medicine 6 + 1 + preparatory year)","q":[["Shahadat Al-Thanawiyya Al-Amma","SEC"],["Vocational / Technical Secondary (TVTC)","TS"],["Bakaloryus (BA / BSc / BEng / BCom / LLB)","B4"],["MBBS / BDS / PharmD","MED"],["Majistir (MA / MSc / MBA / LLM)","M"]],"d":["Certificate, transcript with track and GPA / percentage","Degree, transcript (GPA /5 or /4), graduation certificate"],"b":["Ministry of Education","Education and Training Evaluation Commission (ETEC)"],"r":["Dates are often Hijri (Umm al-Qura calendar); convert to Gregorian and cross-check against passport dates.","Certificates and transcripts are in Arabic - require certified translation; avoid relying on loose summaries."],"g":{}},
+    {"n":"United Arab Emirates","c":"S","h3":0,"h2":0,"ex":"UAE General Secondary Certificate (Grade 12) / foreign Grade 12 certificate","ba":"4-year Bachelor’s (engineering 4-5; medicine 6-7); HCT Diploma / Higher Diploma","q":[["General Secondary Certificate (Grade 12)","SEC"],["Diploma / Higher Diploma (HCT)","DIP"],["Bakaloryus (BSc / BA / BBA / BEng / BEd / LLB)","B4"],["MBBS / MD / PharmD / BDS","MED"],["Master’s (MSc / MA / MBA / LLM)","M"]],"d":["Certificate (MOE-attested), transcript, EmSAT scores (where used)","Degree, transcript (GPA /4.0), attested copies"],"b":["Commission for Academic Accreditation (CAA)","Ministry of Education (MOE)"],"r":["Identify the curriculum and the awarding body before assessing; many UAE students hold UK / US / Indian / Pakistani diplomas.","Dubai free-zone universities fall under KHDA (UQAIB); Abu Dhabi under ADEK; federal institutions under the CAA."],"g":{}},
+    {"n":"Morocco","c":"S","h3":1,"h2":0,"ex":"Baccalauréat (Bac)","ba":"3-year Licence + 2-year Master; 5-year Diplôme d’ingénieur","q":[["Baccalauréat marocain","SEC"],["Brevet de Technicien Supérieur (BTS) / DUT","DIP"],["Licence (3-year LMD)","B3"],["Diplôme d’ingénieur d’État","B5"],["Master / Master spécialisé","M"]],"d":["Diplôme (Bac), attestation de réussite, relevé de notes, mention","Diplôme, relevé de notes, attestation de réussite"],"b":["Ministère de l’Enseignement Supérieur, de la Recherche Scientifique et de l'Innovation","ANEAQ - Agence Nationale d’Évaluation et d’Assurance Qualité"],"r":["Two distinct sets of documents exist: ‘attestation de réussite’ (interim) and ‘diplôme’ (final). Ask for both where possible.","Documents can be in French and Arabic; the Arabic text is the legal text for some documents."],"g":{"6":"C"}},
+    {"n":"Uganda","c":"A","h3":1,"h2":0,"ex":"UACE (Uganda Advanced Certificate of Education)","ba":"3-year (most) and 4-5-year Bachelor’s","q":[["UACE","SECA"],["UBTEB Certificate (Business / Technical)","CERT"],["BA / BSc / BEd / BCom / LLB / BEng","B3"],["MBChB / BDS / BVM / BPharm","MED"],["PGD / MA / MSc / MBA","M"]],"d":["Result slip, certificate, index number; points","Degree, transcript, UACE results"],"b":["National Council for Higher Education (NCHE)","UNEB - Uganda National Examinations Board"],"r":["UNEB result slips differ from certificates; ask for both and check the index numbers.","UACE is graded by principal / subsidiary passes; check the points and subject combination."],"g":{}},
+    {"n":"Pakistan","c":"S","h3":0,"h2":1,"ex":"HSSC / FA / FSc / ICS / ICom (Intermediate) / A-Level (IBCC)","ba":"2-year (legacy BA / BSc) and 4-year (BS / BSc Eng / professional) Bachelor’s; ADP (2 yrs)","q":[["HSSC - Intermediate: FA / FSc / ICS / ICom / DCom","SEC"],["DAE - Diploma of Associate Engineer","DIP"],["BA / BSc / BCom (2-year legacy / ADP)","B2"],["BS / BSc Hons / BBA / BE / BSc Engineering / BArch","B4"],["MA / MSc / MBA / MCom / LLM","M"]],"d":["DMC (Detailed Marks Certificate), HSSC certificate, IBCC attestation / equivalence","DMC / Transcript, degree, HEC attestation"],"b":["Higher Education Commission (HEC Pakistan)","Inter Board Committee of Chairmen (IBCC)"],"r":["Sequence of attestation matters: Board / university verification, IBCC / HEC attestation, then MOFA - check stamps carefully.","2-year and 4-year degrees co-exist; read the transcript for duration and ‘semester’ versus ‘annual’ pattern."],"g":{}},
+    {"n":"Rwanda","c":"S","h3":1,"h2":0,"ex":"Advanced Level Certificate (A-Level, REB)","ba":"4-year Bachelor’s (Advanced Diploma 3 yrs); medicine 6 yrs","q":[["A-Level Certificate (S6) - General / TVET / TTC","SEC"],["TVET Certificate (Level 3-5 RTQF)","TS"],["A0 / Bachelor’s (BA / BSc / BEd / BEng / LLB)","B4"],["MBChB / BDS / BPharm","MED"],["Master’s (MSc / MA / MBA)","M"]],"d":["Result slip, certificate, transcript","Degree, transcript, provisional certificate"],"b":["Higher Education Council (HEC Rwanda)","Rwanda Education Board (REB)"],"r":["Results slips and certificates can differ in format by year; request the REB-issued version.","Change of medium of instruction (French to English) means some old records are in French - require certified translations."],"g":{}},
+    {"n":"Oman","c":"S","h3":0,"h2":0,"ex":"General Education Diploma (Thanawiya Amma, Grade 12)","ba":"4-year Bachelor’s (5 yrs engineering; medicine 6 + 1) + Foundation year","q":[["General Education Diploma (GED)","SEC"],["Foundation Programme (English, Maths, IT)","CERT"],["Bakaloryus (BA / BSc / BEng / BCom / LLB)","B4"],["MBBS / BDS / PharmD","MED"],["Majistir (MA / MSc / MBA)","M"]],"d":["Certificate, transcript, national exam result","Degree, transcript (GPA /4.0), graduation certificate"],"b":["Ministry of Higher Education, Research and Innovation (MOHERI)","Oman Authority for Academic Accreditation and Quality Assurance of Education (OAAAQA)"],"r":["Arabic documents with Hijri dates; convert and certify translations.","GED may include a separate ‘Higher Education Admission Centre (HEAC)’ ranking; this is not a certificate."],"g":{}},
+    {"n":"Iran","c":"S","h3":0,"h2":0,"ex":"Diploma (Upper secondary, Grade 12) + Pre-University certificate (legacy)","ba":"4-year Karshenasi (Bachelor’s); Kardani 2 yrs; MD 7 yrs","q":[["Diplom-e Motevaseteh (Upper Secondary Diploma, Grade 12)","SEC"],["Fanni-Herfei / Kar-Danesh Diploma","TS"],["Karshenasi (Continuous) / Karshenasi Napeyvasteh","B4"],["Doktora-ye Omumi - MD / DDS / PharmD","MED"],["Karshenasi-ye Arshad (MA / MSc / MBA)","M"]],"d":["Diploma, transcript (Gozaresh-e Nomarat), Konkur results card","Graduation certificate, transcript, provisional certificate (Gavahi-e Movaghat)"],"b":["Ministry of Science, Research and Technology (MSRT)","Ministry of Health and Medical Education (MOHME)"],"r":["Dates are in the Solar Hijri (Persian) calendar - convert to Gregorian; years differ by about 621-622.","Persian names are transliterated inconsistently; compare passport spelling carefully."],"g":{}},
+    {"n":"Turkey","c":"S","h3":0,"h2":0,"ex":"Lise Diploması (High School Diploma, Grade 12)","ba":"4-year Lisans (5 yrs pharmacy / dentistry; medicine 6)","q":[["Lise Diploması","SEC"],["Ön Lisans Diploması (2-yr Associate)","DIP"],["Lisans Diploması","B4"],["Tip Doktoru / Dis Hekimi / Eczaci","MED"],["Yüksek Lisans (thesis / non-thesis)","M"]],"d":["Diploma, transcript, e-Devlet verification, YKS result document (ÖSYM)","Diploma, transcript, Mezuniyet Belgesi (graduation certificate), Diploma Supplement"],"b":["YÖK - Council of Higher Education","YÖKAK - Higher Education Quality Council"],"r":["Verify diploma barcodes / QR codes on e-Devlet; copies without barcode are weaker evidence.","Graduation certificate (Mezuniyet Belgesi) is temporary until the diploma is issued - confirm the final diploma."],"g":{"6":"C"}},
+    {"n":"Brazil","c":"S","h3":0,"h2":0,"ex":"Certificado de Conclusão do Ensino Médio","ba":"4-6-year Bacharelado / Licenciatura; Tecnólogo 2-3 yrs","q":[["Certificado de Conclusão do Ensino Médio","SEC"],["Técnico de Nível Médio (integrated or post-secondary)","TS"],["Bacharelado (BSc / BA / BEng / LLB / BArch)","B4"],["Mestrado Acadêmico / Profissional (stricto sensu)","M"]],"d":["Certificate, histórico escolar (transcript), ENEM report","Registered diploma (frente e verso), histórico escolar, ENADE record, digital diploma"],"b":["Ministry of Education (MEC)","CAPES - Coordination for the Improvement of Higher Education Personnel"],"r":["Check e-MEC for institution and course status; unrecognised courses are common in distance learning (EAD).","Digital diplomas are now common; verify the QR / digital signature rather than the PDF itself."],"g":{"6":"C"}},
+    {"n":"Afghanistan","c":"X","h3":0,"h2":0,"ex":"Baccalaureate certificate (Grade 12)","ba":"4-year Bachelor’s (Associate 2 yrs); medicine 7 yrs","q":[["Baccalaureate certificate","SEC"],["Technical and Vocational Institutes (Grade 13-14)","DIP"],["Licence (Lisans) - BA / BSc / BEng / LLB","B4"],["Medical Doctor (MD)","MED"],["Master’s (MA / MSc)","M"]],"d":["Baccalaureate certificate and transcript; Kankor result","Degree, transcript, MoHE attestation"],"b":["Ministry of Higher Education","Ministry of Education"],"r":["Regime change in August 2021: documents issued after that date come from de facto authorities and some countries restrict acceptance.","Education bans for girls and women since 2021 mean post-2021 documents for female students require heightened verification."],"g":{}},
+    {"n":"Malaysia","c":"M","h3":1,"h2":0,"ex":"SPM + STPM / Matriculation / Foundation / A-Level / UEC","ba":"3-4-year Bachelor’s (MQF 6); Diploma 2.5-3 yrs; medicine 5","q":[["STPM - Sijil Tinggi Persekolahan Malaysia (Form 6)","SECA"],["SKM / DKM / DLKM (Sijil / Diploma Kemahiran Malaysia)","CERT"],["Ijazah Sarjana Muda (BA / BSc / BEng / BBA / LLB)","B3"],["Ijazah Sarjana (MA / MSc / MBA)","M"]],"d":["STPM certificate, results slip","Degree scroll, transcript, MQR record"],"b":["Malaysian Qualifications Agency (MQA)","Ministry of Higher Education (MOHE)"],"r":["Check the MQR for the programme’s MQA accreditation; the institution can be recognised without every programme being accredited.","UEC is recognised by private institutions and overseas universities but not by Malaysian public universities; confirm its use case."],"g":{}},
+    {"n":"Zimbabwe","c":"A","h3":1,"h2":0,"ex":"ZIMSEC / Cambridge A-Level (Upper Sixth)","ba":"3- and 4-year Bachelor’s (Honours often 4 yrs incl. work-related learning); engineering 5; MBChB 5-6","q":[["A-Level (Lower and Upper Sixth)","SECA"],["National Certificate (NC) / National Foundation","CERT"],["BA / BSc / BCom / BEd / BEng / LLB (General or Honours)","B4"],["MBChB / BDS","MED"],["PGDip / MSc / MA / MBA / MEd","M"]],"d":["Statement of Results, Certificate, candidate number, points","Degree certificate, transcript, graduation list, work-related learning record"],"b":["Zimbabwe Council for Higher Education (ZIMCHE)","Zimbabwe Qualifications Authority (ZIMQA)"],"r":["Establish whether results are ZIMSEC or Cambridge - verification routes differ.","Statements of results come first and certificates may be issued much later; ask for both where possible."],"g":{}},
+    {"n":"Burundi","c":"S","h3":1,"h2":0,"ex":"Diplome d’Etat (end of post-fundamental secondary)","ba":"3-year Licence (LMD; older 4-year Licence) + 2-year Master; engineering 5; medicine 7","q":[["Diplome d’Etat","SEC"],["Graduat / Brevet / Diplome technique superieur","DIP"],["Licence (LMD, 3 yrs) / Licence (older 4-yr system)","B3"],["Diplome d’ingenieur","B5"],["Master (recherche / professionnel)","M"]],"d":["Diplome d’Etat, bulletin / releve de notes","Diplome de Licence, releve de notes, memoire / TFC"],"b":["Ministry of National Education and Scientific Research","National higher-education regulator / council"],"r":["This profile is lower-confidence than the others; confirm the education structure and issuing authorities with the evaluator.","Documents are in French; check certified translations and the spelling of Kirundi names against the passport."],"g":{"6":"C"}},
+    {"n":"Zambia","c":"W","h3":0,"h2":0,"ex":"Grade 12 School Certificate (ECZ)","ba":"4-year Bachelor’s (5 yrs engineering / law in some institutions; MBChB 6-7)","q":[["School Certificate (Grade 12)","SECW"],["TEVET Craft / Technician certificates","CERT"],["BA / BSc / BEd / BEng / LLB / BCom","B4"],["MBChB / BDS","MED"],["PGD / MA / MSc / MBA / MEd","M"]],"d":["Statement of Results, School Certificate","Degree certificate, transcript, graduation list"],"b":["Higher Education Authority (HEA Zambia)","Zambia Qualifications Authority (ZAQA)"],"r":["Statements of results and certificates: verify both with ECZ; fake certificates mimic ECZ templates.","Check the education structure by cohort: older (7-2-3) and new (6-3-3) systems have the same Grade 12 label."],"g":{}},
+    {"n":"Tanzania","c":"A","h3":1,"h2":0,"ex":"ACSEE (Advanced Certificate of Secondary Education, Form 6)","ba":"3-year (most) and 4-5-year Bachelor’s; MD 5 yrs","q":[["ACSEE","SECA"],["NTA Level 4 (Basic Technician Certificate) and NTA Level 5-6","CERT"],["Bachelor’s degree","B3"],["Doctor of Medicine (MD) / Doctor of Dental Surgery","MED"],["PGD / MA / MSc / MBA / MEd","M"]],"d":["Results slip, certificate, division / points","Degree certificate, transcript, graduation list"],"b":["Tanzania Commission for Universities (TCU)","NECTA - National Examinations Council of Tanzania"],"r":["NECTA results slips and certificates are separate; verify both against NECTA records.","ACSEE uses principal and subsidiary passes and divisions; match the subject combination to the intended programme."],"g":{}}
+  ],
+  "D": [
+    ["United Kingdom","SDPSC",0,"Ecctis","Ask which Level 3 route the university accepts; an International Foundation Year is the usual fallback."],
+    ["United States","SSSSC",1,"WES / ECE","Expect transcripts, an English test and sometimes a credential evaluation; 3-year degrees are often questioned."],
+    ["Canada","SSCSC",1,"WES / ICAS / CES","Rules differ by province; Quebec usually expects an extra year. Colleges also offer 1-year postgraduate certificates."],
+    ["Ireland","SDPSC",0,"QQI","Check equivalence with the Irish Leaving Certificate through QQI; Foundation years exist."],
+    ["Australia","SSPSP",0,"AEI-NOOSR","Universities use their own country tables; many African and some Asian certificates need a Foundation year."],
+    ["New Zealand","SDPSP",0,"NZQA","NZQA’s list shows which overseas school exams meet University Entrance."],
+    ["Germany","PCPCC",0,"anabin / uni-assist","Check anabin first. Studienkolleg is common, and APS rules differ by country, so confirm with the German mission."],
+    ["France","SSCSC",0,"France Education International","Check whether the Campus France procedure applies; French-taught courses need about B2 French."],
+    ["Spain","SSCSC",1,"UNEDasiss / Ministry","Non-EU students usually need the UNEDasiss access accreditation; documents must be apostilled and translated."],
+    ["Malta","SSCSC",0,"MFHEA","MFHEA decides equivalence with the Maltese Matriculation level."],
+    ["Italy","SSSCC",0,"CIMEA","Needs 12 years of schooling, Universitaly pre-enrolment and a CIMEA or consulate statement."],
+    ["Poland","SSSSC",0,"NAWA","No formal recognition step for admission, but apostille and sworn translation are common."],
+    ["South Korea","SSSCC",1,"University + apostille","Apostille or consular confirmation; some nationalities face stricter visa and financial checks."],
+    ["Japan","SSSCC",1,"MEXT / NIAD-QE","Needs 12 years of schooling for a Bachelor’s and 16 for a Master’s; 3-year degrees need individual screening."],
+    ["Malaysia","SDSDC",0,"MQA / EMGS","Only MQA-registered programmes count; apply through EMGS for the student pass."],
+    ["UAE","SSSSC",1,"CAA","Choose CAA-accredited programmes; certificates are attested by the home foreign ministry and the UAE embassy."],
+    ["Netherlands","PCPCC",1,"Nuffic","Nuffic decides the level; many 12-year certificates need a Foundation year for research universities."],
+    ["Georgia","SSSSC",1,"NCEQE","Check NCEQE authorisation; documents need apostille and notarised translation."],
+    ["Hungary","SSPPC",0,"Education Authority","English-taught courses often add an entrance exam, and a Foundation year is common."],
+    ["Belgium","CCPPC",0,"NARIC-Vlaanderen / ARES","Flanders and the French Community have different rules; the French Community needs an equivalence decision."]
+  ]
+};
+
+const KEY = {
+  LS:["School stage","L2","-","EQF 2","Grade 10","Before the A-Level stage (GCSE level)."],
+  SEC:["School-leaving","L3","Year 12","EQF 4","High school diploma","Final school exam. Many UK universities treat it like A-Levels, not all."],
+  SECA:["School-leaving (A-Level type)","L3","Year 12","EQF 4","High school diploma","A-Level standard."],
+  SECW:["School-leaving","L2","below Year 12","EQF 3-4","High school diploma","Often seen as GCSE level abroad, so an extra year is common."],
+  TS:["Vocational school","L3","Cert III-IV","EQF 3-4","Vocational certificate","Job-focused school diploma."],
+  CERT:["Certificate","L4","Cert IV","EQF 4-5","Certificate","Short course after school."],
+  DIP:["Diploma","L5","L5-6","EQF 5","Associate level","Sits below a Bachelor’s degree."],
+  B2:["Bachelor’s (2-year)","L5","L6","EQF 5","Associate level","Counted as a diploma, not a full Bachelor’s."],
+  B3:["Bachelor’s (3-year)","L6","L7","EQF 6","Bachelor’s (check)","Accepted widely, but the US, Canada, Japan and Korea may question 3 years."],
+  B4:["Bachelor’s","L6","L7","EQF 6","Bachelor’s","Accepted widely as a full Bachelor’s."],
+  B5:["Bachelor’s (professional)","L6-7","L7-8","EQF 6-7","Bachelor’s","Longer professional degree."],
+  MED:["Medicine / professional","L7","L9","EQF 7","Professional doctorate","First professional degree."],
+  M:["Master’s","L7","L9","EQF 7","Master’s","Postgraduate degree."]
+};
+
+const UG = {
+  D:["Usually accepted","good","The school-leaving certificate normally qualifies for Bachelor’s, Diploma or Foundation entry."],
+  S:["Accepted with conditions","ok","Normally accepted, but grades, entrance tests, the evaluator or the university’s own rules can change the outcome."],
+  P:["Extra step needed","warn","A Foundation year or extra study is usually required before Bachelor’s entry."],
+  C:["Case by case","chk","No standard answer. Ask the university and the credential evaluator before promising anything."]
+};
+
+const PGM = {
+  a:["Usually accepted","good","Bachelor’s degrees are usually accepted for Master’s entry; grades and subject fit still apply."],
+  b:["4-year yes, 3-year check","chk","4-year degrees are usually fine. 3-year degrees are often questioned here, so ask the university early."],
+  c:["4-year yes, 2-year no","warn","4-year degrees are fine. A 2-year Bachelor’s is not accepted: a Master’s or PG Diploma is needed first."],
+  d:["4-year yes, shorter: check","chk","4-year degrees are usually fine. 3-year degrees need checking and 2-year degrees are not accepted."],
+  e:["3- or 4-year yes, 2-year no","ok","3- and 4-year degrees are usually accepted. 2-year degrees are not."],
+  f:["Case by case","chk","No standard answer: documents may need extra verification. Ask the university and the evaluator."]
+};
+
+const CHECKLIST_ITEMS = [
+  {id:"passport", title:"1. Identity & Calendar Conversion Verified", desc:"Full name spelling matches passport; Hijri / BS / Persian dates converted to Gregorian."},
+  {id:"ladder", title:"2. Qualification Level & Duration Confirmed", desc:"Confirmed 2-yr vs. 3-yr vs. 4-yr degree or vocational diploma status on the ladder."},
+  {id:"portal", title:"3. Exam Portal / QR / Scratch-Card Checked", desc:"Verified result slip or digital diploma via official exam board portal (WAEC, NEB, e-Devlet, etc.)."},
+  {id:"recog", title:"4. Awarding Institution & Programme Accredited", desc:"Checked official national regulator list (not WHED alone) for both institution and specific course."},
+  {id:"attest", title:"5. Translations, Apostille & Attestation Ready", desc:"Confirmed required stamp chain (IBCC/HEC/MOFA/Apostille) and certified translations."}
+];
+
+const QUIZ_SCENARIOS = [
+  {
+    q: "Case 1: A student from Nigeria holds a WASSCE certificate and an HND (Higher National Diploma) and wants to apply directly for a Master's degree in the United Kingdom.",
+    opts: [
+      "Advise that HND is equivalent to a full UK Bachelor's (RQF Level 6) and guarantees direct Master's entry.",
+      "Explain that WASSCE sits at RQF Level 2 and an HND sits at Level 5 (Diploma level) — it is not a full Bachelor's, so they will likely need a Top-Up year or Pre-Master's.",
+      "Tell them Nigeria is 'Case by Case' for all UK programmes."
+    ],
+    ans: 1,
+    exp: "Correct! In Nigeria's ladder, HND is Level 5 (Diploma/Associate level), sitting below a Bachelor's degree. A Top-Up degree or Pre-Master's route is normally needed."
+  },
+  {
+    q: "Case 2: A student from Pakistan has a 2-year legacy BA (Pass) degree and wants to apply for a Master's in the United States.",
+    opts: [
+      "2-year BA is counted as an Associate level (Level 5), not a full Bachelor's; they need a Master's or additional study first.",
+      "2-year BA is accepted everywhere as long as it has HEC attestation.",
+      "Only WES can waive the 4-year requirement for a 2-year Pass degree."
+    ],
+    ans: 0,
+    exp: "Correct! Pakistan's 2-year BA/BSc (and 2-year ADP) maps to Level 5 (Associate level). A 4-year BS/Honours or a completed Pakistani Master's is required for US Master's entry."
+  },
+  {
+    q: "Case 3: A student from Nepal submits a Grade 12 (+2) transcript showing a graduation year of '2080' and wants to study a Bachelor's in Australia.",
+    opts: [
+      "Reject the file immediately because 2080 is a future date.",
+      "Convert 2080 Bikram Sambat (BS) to Gregorian (~2023/2024 AD), verify NEB Grade 12 documents, and check the university's country table for direct vs. Foundation entry.",
+      "Tell the student Nepal requires 16 years of schooling for an Australian Bachelor's."
+    ],
+    ans: 1,
+    exp: "Correct! Nepali documents use the Bikram Sambat (BS) calendar (roughly 56–57 years ahead of Gregorian). Always convert BS dates before logging the file."
+  },
+  {
+    q: "Case 4: A student from Malaysia has a Bachelor's degree from a recognised private college, and you find the institution listed on UNESCO's WHED portal.",
+    opts: [
+      "WHED listing is sufficient proof that every degree at that college is accredited.",
+      "Cross-check the specific programme on Malaysia's MQR (Malaysian Qualifications Register), because an institution can be recognised without every programme holding MQA accreditation.",
+      "Tell the student Malaysian degrees are 2-year diplomas."
+    ],
+    ans: 1,
+    exp: "Correct! WHED is voluntary and incomplete, and in Malaysia (as well as Ghana and Brazil) programme-level accreditation (MQA/MQR) must be verified separately from institutional status."
+  }
+];
+
+/* ==========================================================================
+   2. STATE & PERSISTENCE (localStorage + Standalone HTML Export)
+   ========================================================================== */
+const STORAGE_KEY = "qual_guide_custom_data_v1";
+let DATA = loadInitialData();
+let ci = -1;
+let di = 0;
+let edCi = 0;
+let caseChecks = {};
+let quizAnswers = {};
+
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+function loadInitialData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && Array.isArray(parsed.C) && Array.isArray(parsed.D)){
+        return parsed;
+      }
+    }
+  }catch(e){}
+  return clone(DEFAULT_DATA);
+}
+
+function saveData(msg){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA));
+    updateModBadge();
+    if(msg) showToast(msg);
+  }catch(e){
+    showToast("Could not save to browser storage.");
+  }
+}
+
+function updateModBadge(){
+  const isMod = JSON.stringify(DATA) !== JSON.stringify(DEFAULT_DATA);
+  const badge = document.getElementById("modBadge");
+  if(badge) badge.hidden = !isMod;
+}
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+function showToast(txt){
+  const el = $("#toast");
+  el.textContent = txt;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* ==========================================================================
+   3. TAB NAVIGATION & THEME TOGGLE
+   ========================================================================== */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    $("#view-lookup").hidden = target !== "lookup";
+    $("#view-training").hidden = target !== "training";
+    $("#view-editor").hidden = target !== "editor";
+    if(target === "editor") renderEditor();
+  });
+});
+
+$("#mode").addEventListener("click", () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+});
+
+/* ==========================================================================
+   4. VIEW 1: STUDENT ELIGIBILITY LOOKUP & CHECKLIST
+   ========================================================================== */
+function ugc(c, i){
+  const D = DATA.D;
+  if(c.g && c.g[i]) return c.g[i];
+  const idx = "SAWMX".indexOf(c.c);
+  return (D[i] && D[i][1] && D[i][1][idx]) ? D[i][1][idx] : "C";
+}
+
+function pgk(c, i){
+  const D = DATA.D;
+  const st = D[i] ? D[i][2] : 0;
+  if(c.c === "X") return "f";
+  if(c.h2 && !c.h3) return "c";
+  if(c.h2 && c.h3) return st ? "d" : "e";
+  if(c.h3) return st ? "b" : "a";
+  return "a";
+}
+
+function chips(){
+  const C = DATA.C;
+  const t = $("#q").value.trim().toLowerCase();
+  $("#cl").innerHTML = C.map((c, i) =>
+    c.n.toLowerCase().includes(t)
+      ? `<button type="button" class="chip${i === ci ? " on" : ""}" data-i="${i}">${esc(c.n)}</button>`
+      : ""
+  ).join("") || '<span class="note">No match. Try another spelling or add this country in Tab 3.</span>';
+}
+
+function dchips(){
+  const C = DATA.C, D = DATA.D;
+  const c = C[ci];
+  if(!c) return;
+  $("#dl").innerHTML = D.map((d, i) => {
+    const code = ugc(c, i);
+    const cls = UG[code] ? UG[code][1] : "chk";
+    return `<button type="button" class="chip ${cls}${i === di ? " sel" : ""}" data-d="${i}">${esc(d[0])}</button>`;
+  }).join("");
+}
+
+function renderChecklist(){
+  const key = `${ci}_${di}`;
+  const state = caseChecks[key] || {};
+  let doneCount = 0;
+
+  $("#chkList").innerHTML = CHECKLIST_ITEMS.map(item => {
+    const checked = !!state[item.id];
+    if(checked) doneCount++;
+    return `
+      <label class="chk-item${checked ? " done" : ""}">
+        <input type="checkbox" data-chk="${item.id}" ${checked ? "checked" : ""}>
+        <div>
+          <strong>${esc(item.title)}</strong>
+          <span class="chk-sub">${esc(item.desc)}</span>
+        </div>
+      </label>
+    `;
+  }).join("");
+
+  const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
+  $("#chkProg").style.width = pct + "%";
+  $("#chkStatus").textContent = `${doneCount} of ${CHECKLIST_ITEMS.length} verification steps completed` + (doneCount === CHECKLIST_ITEMS.length ? " — Ready to advise!" : "");
+}
+
+function result(){
+  const C = DATA.C, D = DATA.D;
+  const c = C[ci], d = D[di];
+  if(!c || !d) return;
+  const u = UG[ugc(c, di)] || UG.C;
+  const p = PGM[pgk(c, di)] || PGM.f;
+
+  $("#dn").textContent = c.n + " → " + d[0];
+  $("#ug").className = "res " + u[1];
+  $("#ug").innerHTML = `<div class="k">Bachelor’s, Diploma or Foundation</div><div class="v">${esc(u[0])}</div><div>${esc(u[2])}</div>`;
+  $("#pg").className = "res " + p[1];
+  $("#pg").innerHTML = `<div class="k">Master’s or PG Diploma</div><div class="v">${esc(p[0])}</div><div>${esc(p[2])}</div>`;
+  $("#tip").innerHTML = `<b>Good to know for ${esc(d[0])}:</b> ${esc(d[4])}<br><span class="note">Evaluator or authority to consult: <strong>${esc(d[3])}</strong></span>`;
+  renderChecklist();
+}
+
+function show(i, fromHash){
+  const C = DATA.C, D = DATA.D;
+  if(i < 0 || i >= C.length) return;
+  ci = i;
+  di = Math.min(di, D.length - 1);
+  const c = C[i];
+
+  $("#out").hidden = false;
+  $("#cn").textContent = c.n;
+  $("#snap").innerHTML = `<b>School-leaving qualification:</b> ${esc(c.ex)}<br><b>Bachelor’s degrees:</b> ${esc(c.ba)}`;
+
+  $("#lad").innerHTML = (c.q || []).map((q, k) => {
+    const x = KEY[q[1]] || KEY.B4;
+    return `
+      <div class="rung" style="margin-left:${Math.min(k * 10, 40)}px">
+        <div class="st">${esc(x[0])}</div>
+        <div class="nm">${esc(q[0])}</div>
+        <div class="wd">${esc(x[5])}</div>
+        <div class="pills">
+          <span class="pill">UK ${esc(x[1])}</span>
+          <span class="pill">Australia ${esc(x[2])}</span>
+          <span class="pill">Europe ${esc(x[3])}</span>
+          <span class="pill">USA: ${esc(x[4])}</span>
+        </div>
+      </div>`;
+  }).join("");
+
+  $("#docs").innerHTML = `
+    <div class="doc"><b>School-leaving documents</b>${esc((c.d && c.d[0]) || "")}</div>
+    <div class="doc"><b>Degree documents</b>${esc((c.d && c.d[1]) || "")}</div>
+    <p class="note">Always ask for the certificate and the full transcript, and check the name against the passport.</p>
+  `;
+  $("#bod").innerHTML = (c.b || []).map(b => `<li>${esc(b)}</li>`).join("");
+  $("#red").innerHTML = (c.r || []).map(b => `<li>${esc(b)}</li>`).join("");
+
+  chips();
+  dchips();
+  result();
+
+  if(!fromHash){
+    history.replaceState(null, "", "#" + slug(c.n));
+    window.scrollTo({top: $("#cn").getBoundingClientRect().top + scrollY - 12, behavior: "smooth"});
+  }
+}
+
+$("#cl").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]");
+  if(b) show(+b.dataset.i);
+});
+
+$("#dl").addEventListener("click", e => {
+  const b = e.target.closest("[data-d]");
+  if(b){ di = +b.dataset.d; dchips(); result(); }
+});
+
+$("#q").addEventListener("input", chips);
+$("#q").addEventListener("keydown", e => {
+  if(e.key === "Enter"){
+    const t = $("#q").value.trim().toLowerCase();
+    const i = DATA.C.findIndex(c => c.n.toLowerCase().includes(t));
+    if(i > -1) show(i);
+  }
+});
+
+$("#chkList").addEventListener("change", e => {
+  const cb = e.target.closest("[data-chk]");
+  if(!cb) return;
+  const key = `${ci}_${di}`;
+  if(!caseChecks[key]) caseChecks[key] = {};
+  caseChecks[key][cb.dataset.chk] = cb.checked;
+  renderChecklist();
+});
+
+$("#resetChkBtn").addEventListener("click", () => {
+  const key = `${ci}_${di}`;
+  delete caseChecks[key];
+  renderChecklist();
+});
+
+$("#quickEditBtn").addEventListener("click", () => {
+  if(ci < 0) return;
+  edCi = ci;
+  document.querySelector('[data-tab="editor"]').click();
+  selectEditorCountry(edCi);
+});
+
+/* ==========================================================================
+   5. VIEW 2: INTERACTIVE TRAINING QUIZ
+   ========================================================================== */
+function renderQuiz(){
+  $("#quizContainer").innerHTML = QUIZ_SCENARIOS.map((item, qi) => {
+    const picked = quizAnswers[qi];
+    const hasPicked = picked !== undefined;
+    return `
+      <div class="quiz-card">
+        <strong>${esc(item.q)}</strong>
+        <div class="quiz-opts">
+          ${item.opts.map((opt, oi) => {
+            let cls = "quiz-opt";
+            if(hasPicked){
+              if(oi === item.ans) cls += " correct";
+              else if(oi === picked) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}">${esc(opt)}</button>`;
+          }).join("")}
+        </div>
+        ${hasPicked ? `<div class="quiz-fb"><strong>${picked === item.ans ? "✓ Well done!" : "✕ Review workflow:"}</strong> ${esc(item.exp)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+$("#quizContainer").addEventListener("click", e => {
+  const btn = e.target.closest("[data-qi]");
+  if(!btn) return;
+  quizAnswers[+btn.dataset.qi] = +btn.dataset.oi;
+  renderQuiz();
+});
+
+$("#resetQuizBtn").addEventListener("click", () => {
+  quizAnswers = {};
+  renderQuiz();
+});
+
+/* ==========================================================================
+   6. VIEW 3: NO-CODE ADMIN EDITOR
+   ========================================================================== */
+$("#subEdCountries").addEventListener("click", () => {
+  $("#subEdCountries").classList.add("primary");
+  $("#subEdDests").classList.remove("primary");
+  $("#ed-countries-panel").hidden = false;
+  $("#ed-dests-panel").hidden = true;
+  renderEditor();
+});
+
+$("#subEdDests").addEventListener("click", () => {
+  $("#subEdDests").classList.add("primary");
+  $("#subEdCountries").classList.remove("primary");
+  $("#ed-countries-panel").hidden = true;
+  $("#ed-dests-panel").hidden = false;
+  renderDestEditor();
+});
+
+function renderEditor(){
+  $("#cntCount").textContent = DATA.C.length;
+  $("#dstCount").textContent = DATA.D.length;
+  const filter = ($("#edSearch").value || "").trim().toLowerCase();
+  $("#edCountryList").innerHTML = DATA.C.map((c, idx) => {
+    if(filter && !c.n.toLowerCase().includes(filter)) return "";
+    return `<button type="button" class="ed-item${idx === edCi ? " active" : ""}" data-edci="${idx}">
+      <span>${esc(c.n)}</span>
+      <span style="font-size:.75rem;opacity:.8">${esc(c.c)}</span>
+    </button>`;
+  }).join("");
+
+  if(DATA.C.length === 0){
+    $("#edCountryFormCard").hidden = true;
+    return;
+  }
+  $("#edCountryFormCard").hidden = false;
+  if(edCi >= DATA.C.length) edCi = 0;
+  selectEditorCountry(edCi);
+}
+
+$("#edSearch").addEventListener("input", renderEditor);
+
+$("#edCountryList").addEventListener("click", e => {
+  const btn = e.target.closest("[data-edci]");
+  if(!btn) return;
+  edCi = +btn.dataset.edci;
+  renderEditor();
+});
+
+function renderRungInputs(rungs){
+  const keyOptions = Object.keys(KEY).map(k => `<option value="${k}">${k} — ${KEY[k][0]}</option>`).join("");
+  $("#f_rungs").innerHTML = (rungs || []).map((r, idx) => `
+    <div class="rung-ed" data-ridx="${idx}">
+      <input type="text" class="r-name" value="${esc(r[0])}" placeholder="Qualification title">
+      <select class="r-key">${keyOptions}</select>
+      <button type="button" class="btn danger sm r-del">Remove</button>
+    </div>
+  `).join("");
+
+  $("#f_rungs").querySelectorAll(".rung-ed").forEach((row, idx) => {
+    row.querySelector(".r-key").value = rungs[idx][1] || "B4";
+  });
+}
+
+function selectEditorCountry(idx){
+  edCi = idx;
+  const c = DATA.C[idx];
+  if(!c) return;
+
+  $("#edCountryTitle").textContent = "Editing: " + c.n;
+  $("#f_name").value = c.n || "";
+  $("#f_c").value = c.c || "S";
+  $("#f_ex").value = c.ex || "";
+  $("#f_ba").value = c.ba || "";
+  $("#f_h3").checked = !!c.h3;
+  $("#f_h2").checked = !!c.h2;
+
+  renderRungInputs(c.q || []);
+
+  $("#f_doc0").value = (c.d && c.d[0]) || "";
+  $("#f_doc1").value = (c.d && c.d[1]) || "";
+  $("#f_bod").value = (c.b || []).join("\n");
+  $("#f_red").value = (c.r || []).join("\n");
+
+  // Destination overrides
+  $("#f_overrides").innerHTML = DATA.D.map((d, dIdx) => {
+    const ov = (c.g && c.g[dIdx]) || "";
+    return `
+      <div class="ov-item">
+        <div style="font-weight:700;margin-bottom:4px">${esc(d[0])}</div>
+        <select data-ov="${dIdx}" style="padding:5px 8px;font-size:.82rem">
+          <option value="" ${ov === "" ? "selected" : ""}>Default (${ugc({...c, g:{}}, dIdx)})</option>
+          <option value="D" ${ov === "D" ? "selected" : ""}>D — Usually accepted</option>
+          <option value="S" ${ov === "S" ? "selected" : ""}>S — Accepted with conditions</option>
+          <option value="P" ${ov === "P" ? "selected" : ""}>P — Extra step needed</option>
+          <option value="C" ${ov === "C" ? "selected" : ""}>C — Case by case</option>
+        </select>
+      </div>
+    `;
+  }).join("");
+}
+
+$("#addRungBtn").addEventListener("click", () => {
+  const currentRungs = collectRungsFromDOM();
+  currentRungs.push(["New Qualification", "B4"]);
+  renderRungInputs(currentRungs);
+});
+
+$("#f_rungs").addEventListener("click", e => {
+  if(e.target.classList.contains("r-del")){
+    const row = e.target.closest(".rung-ed");
+    const idx = +row.dataset.ridx;
+    const currentRungs = collectRungsFromDOM();
+    currentRungs.splice(idx, 1);
+    renderRungInputs(currentRungs);
+  }
+});
+
+function collectRungsFromDOM(){
+  const list = [];
+  $("#f_rungs").querySelectorAll(".rung-ed").forEach(row => {
+    const nm = row.querySelector(".r-name").value.trim();
+    const ky = row.querySelector(".r-key").value;
+    if(nm) list.push([nm, ky]);
+  });
+  return list;
+}
+
+$("#saveCountryBtn").addEventListener("click", () => {
+  const c = DATA.C[edCi];
+  if(!c) return;
+  const newName = $("#f_name").value.trim();
+  if(!newName){
+    showToast("Country name cannot be empty.");
+    return;
+  }
+  c.n = newName;
+  c.c = $("#f_c").value;
+  c.ex = $("#f_ex").value.trim();
+  c.ba = $("#f_ba").value.trim();
+  c.h3 = $("#f_h3").checked ? 1 : 0;
+  c.h2 = $("#f_h2").checked ? 1 : 0;
+  c.q = collectRungsFromDOM();
+  c.d = [$("#f_doc0").value.trim(), $("#f_doc1").value.trim()];
+  c.b = $("#f_bod").value.split("\n").map(s => s.trim()).filter(Boolean);
+  c.r = $("#f_red").value.split("\n").map(s => s.trim()).filter(Boolean);
+
+  const g = {};
+  $("#f_overrides").querySelectorAll("[data-ov]").forEach(sel => {
+    if(sel.value) g[sel.dataset.ov] = sel.value;
+  });
+  c.g = g;
+
+  saveData(`Saved updates for ${c.n}`);
+  renderEditor();
+  chips();
+  if(ci === edCi) show(ci, true);
+});
+
+$("#addCountryBtn").addEventListener("click", () => {
+  DATA.C.push({
+    n: "New Country",
+    c: "S",
+    h3: 0,
+    h2: 0,
+    ex: "Grade 12 Secondary Certificate",
+    ba: "4-year Bachelor’s degree",
+    q: [["Upper Secondary Diploma","SEC"],["Bachelor’s Degree","B4"],["Master’s Degree","M"]],
+    d: ["Secondary certificate and final transcript","Degree certificate and full academic transcript"],
+    b: ["Ministry of Education / Higher Education Council"],
+    r: ["Verify institutional accreditation and check original seals."],
+    g: {}
+  });
+  edCi = DATA.C.length - 1;
+  saveData("New country added — edit details on the right.");
+  renderEditor();
+  chips();
+});
+
+$("#deleteCountryBtn").addEventListener("click", () => {
+  if(DATA.C.length <= 1){
+    showToast("At least one country must remain.");
+    return;
+  }
+  const removed = DATA.C.splice(edCi, 1)[0];
+  edCi = Math.max(0, edCi - 1);
+  if(ci === edCi) ci = -1;
+  $("#out").hidden = true;
+  saveData(`Deleted ${removed.n}`);
+  renderEditor();
+  chips();
+});
+
+/* Destinations Editor */
+function renderDestEditor(){
+  $("#edDestList").innerHTML = DATA.D.map((d, idx) => `
+    <div class="card" style="background:var(--bg);margin-bottom:12px" data-didx="${idx}">
+      <div class="row-3">
+        <div>
+          <label class="lbl">Destination Name</label>
+          <input type="text" class="d-name" value="${esc(d[0])}">
+        </div>
+        <div>
+          <label class="lbl">Matrix Code (5 chars: S,A,W,M,X)</label>
+          <input type="text" class="d-mat" maxlength="5" value="${esc(d[1])}" placeholder="e.g. SSSSC">
+        </div>
+        <div>
+          <label class="lbl">Evaluator / Authority</label>
+          <input type="text" class="d-eval" value="${esc(d[3])}">
+        </div>
+      </div>
+      <div class="row-2" style="margin-bottom:8px">
+        <div>
+          <label class="lbl">Counselor Guidance Tip</label>
+          <input type="text" class="d-tip" value="${esc(d[4])}">
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:10px">
+          <label class="chk-item" style="margin:0;flex:1;padding:8px 10px">
+            <input type="checkbox" class="d-strict" ${d[2] ? "checked" : ""}>
+            <span>Strict on 3-yr Bachelor's</span>
+          </label>
+          <button type="button" class="btn primary sm d-save">Save</button>
+          <button type="button" class="btn danger sm d-del">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("#edDestList").addEventListener("click", e => {
+  const card = e.target.closest("[data-didx]");
+  if(!card) return;
+  const idx = +card.dataset.didx;
+
+  if(e.target.classList.contains("d-save")){
+    const mat = card.querySelector(".d-mat").value.toUpperCase().padEnd(5, "C").slice(0, 5);
+    DATA.D[idx] = [
+      card.querySelector(".d-name").value.trim() || "Destination",
+      mat,
+      card.querySelector(".d-strict").checked ? 1 : 0,
+      card.querySelector(".d-eval").value.trim(),
+      card.querySelector(".d-tip").value.trim()
+    ];
+    saveData(`Saved ${DATA.D[idx][0]}`);
+    if(ci > -1){ dchips(); result(); }
+  } else if(e.target.classList.contains("d-del")){
+    if(DATA.D.length <= 1){
+      showToast("At least one destination is required.");
+      return;
+    }
+    const rem = DATA.D.splice(idx, 1)[0];
+    di = 0;
+    saveData(`Removed ${rem[0]}`);
+    renderDestEditor();
+    $("#dstCount").textContent = DATA.D.length;
+    if(ci > -1){ dchips(); result(); }
+  }
+});
+
+$("#addDestBtn").addEventListener("click", () => {
+  DATA.D.push(["New Destination", "SSCSC", 0, "National ENIC-NARIC", "Check official recognition portal and translation requirements."]);
+  saveData("Added new destination");
+  $("#dstCount").textContent = DATA.D.length;
+  renderDestEditor();
+});
+
+/* Export / Import / Reset Controls */
+$("#exportJsonBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "qualification-guide-data.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("JSON backup downloaded.");
+});
+
+$("#importJsonInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try{
+      const parsed = JSON.parse(ev.target.result);
+      if(parsed && Array.isArray(parsed.C) && Array.isArray(parsed.D)){
+        DATA = parsed;
+        saveData("Imported JSON database successfully!");
+        edCi = 0;
+        renderEditor();
+        chips();
+        if(ci > -1) show(0, true);
+      } else {
+        showToast("Invalid JSON structure.");
+      }
+    }catch(err){
+      showToast("Could not parse JSON file.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+$("#exportHtmlBtn").addEventListener("click", () => {
+  // Bake current DATA directly into a clean standalone HTML file for team sharing
+  const docClone = document.documentElement.cloneNode(true);
+  const serialized = JSON.stringify(DATA);
+  let htmlText = "<!DOCTYPE html>\n" + docClone.outerHTML;
+  htmlText = htmlText.replace(/const DEFAULT_DATA = \{[\s\S]*?\n\};/, `const DEFAULT_DATA = ${serialized};`);
+  const blob = new Blob([htmlText], {type: "text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Qualification_Guide_Updated.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Standalone updated HTML exported!");
+});
+
+$("#resetDataBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  DATA = clone(DEFAULT_DATA);
+  updateModBadge();
+  edCi = 0;
+  renderEditor();
+  renderDestEditor();
+  chips();
+  if(ci > -1) show(Math.min(ci, DATA.C.length - 1), true);
+  showToast("Restored original 23 countries & 20 destinations.");
+});
+
+/* ==========================================================================
+   7. INITIALISATION
+   ========================================================================== */
+function fromHash(){
+  const h = location.hash.slice(1);
+  const i = DATA.C.findIndex(c => slug(c.n) === h);
+  if(i > -1) show(i, true);
+}
+window.addEventListener("hashchange", fromHash);
+
+updateModBadge();
+chips();
+renderQuiz();
+fromHash();
+</script>
+</body>
+</html>
